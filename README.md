@@ -1,57 +1,64 @@
-# Xed-Editor Extension Template
+# JSON LSP Extension for Xed-Editor (Karbon)
 
-This repository is a starting point for building extensions for **Xed-Editor (Karbon)**.
-It includes a ready-to-use template, build scripts, and a simple folder structure so you can focus on writing your extension instead of setting up the environment.
+This extension provides high-performance, fully featured JSON editing experience on Xed-Editor
 
-> [!TIP]
-> See the [documentation](https://xed-editor.github.io/Xed-Docs/docs/extensions) page for more details about creating and managing extensions for Xed-Editor.
+---
+
+## Features
+
+This extension integrates [light-json-lsp](light-json-lsp/README.md) to provide rich editor features:
+
+* **High Performance**: Built on top of Tree-sitter for fast, incremental parsing and synchronous LSP transport.
+* **JSON Schema Support**: Full support for JSON Schema drafts 4 through 2020-12.
+* **Diagnostics**: Live syntax error checking, duplicate key detection, and JSONC (comments and trailing commas) tolerance.
+* **Editor Integrations**:
+  * **Code Completion**: Context-aware completions derived from JSON schemas.
+  * **Hover Information**: Displays schema descriptions and documentation.
+  * **Document Symbols**: Hierarchy view of the JSON structure.
+  * **Formatting & Sorting**: CST-based code formatting and key sorting.
+  * **Document Links**: Support for `$ref` resolution and clickable URLs.
+  * **Color Highlights**: Hex color detection and presentation.
+  * **Folding & Selection Ranges**: Precise structure-aware text selections and code folding.
+
+---
+
+## Project Structure
+
+* **`app/`**: The Android project wrapper (written in Kotlin) that interfaces with Xed-Editor's Extension SDK.
+  * **`com.rk.xededitor.json.Main`**: Entry point that detects system ABI and loads/registers the LSP server.
+  * **`com.rk.xededitor.json.JsonServer`**: Manages the life cycle of the LSP process and handles path resolutions.
+* **`light-json-lsp/`**: The Core LSP server written in Rust.
+* **`bin/`**: Precompiled target-specific binaries for the Rust LSP.
+  * `bin/arm64-v8a/light-json-lsp`
+  * `bin/armeabi-v7a/light-json-lsp`
+  * `bin/x86_64/light-json-lsp`
+* **`manifest.json`**: Describes the extension details (ID, name, main class, version) for Xed-Editor.
 
 ---
 
 ## Getting Started
 
-### 1. Clone the Template
+### 1. Requirements
 
-```bash
-git clone https://github.com/Xed-Editor/Extension-Template
-cd Extension-Template
-```
-
----
-
-### 2. Configure Your Extension
-
-Before building, update the following in `manifest.json`:
-
-* `name` – your extension’s name
-* `version` – version of your extension
-* `author` – Developer of the extension
-
->[!WARNING]
-If you rename the main class or move it to another package/folder, **you must update the `mainClass` field in `manifest.json`**, or the extension will not load.
+* **Android SDK / NDK** (for building the Android wrapper)
+* **Java JDK 21**
+* **Rust Toolchain** (with `cargo-ndk` if compiling the LSP binary from source)
 
 ---
 
-### 3. Build the Extension
-
-To build the extension in **debug mode**, run:
-
+#### Build in Debug Mode:
 ```bash
 ./compileDebug
 ```
 
-(You can create your own release script later if needed.)
-
----
-
-### 4. Find the Output
-
-After a successful build, your extension package will be created here:
-
-```
-output/YourExtensionName.zip
+#### Build in Release Mode:
+```bash
+./compileRelease
 ```
 
-This ZIP file is what you load into **Xed-Editor** as a extension.
+The resulting zip package is outputted to:
+```
+output/Json LSP.zip
+```
 
-This includes guides, API references, examples, and best practices for developing your extensions.
+This project is licensed under the [MIT License](light-json-lsp/LICENSE).
