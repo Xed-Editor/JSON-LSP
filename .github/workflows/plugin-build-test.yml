@@ -35,7 +35,7 @@ jobs:
 
       # Build (Debug)
       - name: Compile Debug
-        run: ./compileDebug
+        run: ./compileRelease
         
       # Upload extension artifacts
       - name: Upload ZIP
