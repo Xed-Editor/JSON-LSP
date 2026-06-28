@@ -10,6 +10,6 @@
     "github": "Xed-Editor"
   },
   "minAppVersion": 87,
-  "maxAppVersion": 95,
+  "maxAppVersion": null,
   "repository": "https://github.com/Xed-Editor/JSON-LSP"
 }
